@@ -1,0 +1,32 @@
+{
+  "name": "@zheeno/9ja-postal-codes",
+  "version": "1.0.0",
+  "description": "Nigerian Postal Codes, LGAs, and States utility library.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm && tsc --project tsconfig.json --declaration --emitDeclarationOnly --outDir dist",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "nigeria",
+    "postal-codes",
+    "lga",
+    "states",
+    "9ja"
+  ],
+  "author": "Efezino",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "tsc-alias": "^1.8.11",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.9"
+  }
+}
