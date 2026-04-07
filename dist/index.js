@@ -62397,7 +62397,7 @@ function getStreetsByLga(state, lga) {
   records.forEach((r) => {
     r.streets.forEach((s) => streets.add(s));
   });
-  return Array.from(streets);
+  return Array.from(streets).sort((a, b) => a.localeCompare(b));
 }
 function getStreetsByState(state) {
   const records = nigeriaData.filter(
@@ -62407,7 +62407,7 @@ function getStreetsByState(state) {
   records.forEach((r) => {
     r.streets.forEach((s) => streets.add(s));
   });
-  return Array.from(streets);
+  return Array.from(streets).sort((a, b) => a.localeCompare(b));
 }
 function findLocationByPostcode(postcode) {
   const record = nigeriaData.find((r) => r.postal_codes.includes(postcode));
