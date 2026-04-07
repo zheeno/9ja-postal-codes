@@ -35788,7 +35788,7 @@ var nigeria_postal_codes_default = [
   },
   {
     state: "Lagos",
-    lga: "Agege :",
+    lga: "Agege",
     postal_codes: [
       "100283"
     ],
@@ -35798,7 +35798,7 @@ var nigeria_postal_codes_default = [
   },
   {
     state: "Lagos",
-    lga: "Agege :",
+    lga: "Agege",
     postal_codes: [
       "100284"
     ],
@@ -35808,7 +35808,7 @@ var nigeria_postal_codes_default = [
   },
   {
     state: "Lagos",
-    lga: "Agege :",
+    lga: "Agege",
     postal_codes: [
       "100215"
     ],
@@ -62351,11 +62351,11 @@ var nigeria_postal_codes_default = [
 // src/index.ts
 var nigeriaData = nigeria_postal_codes_default.default || nigeria_postal_codes_default;
 function getStates() {
-  return Array.from(new Set(nigeriaData.map((r) => r.state)));
+  return Array.from(new Set(nigeriaData.map((r) => r.state))).sort((a, b) => a.localeCompare(b));
 }
 function getLgasByState(state) {
   const lgas = nigeriaData.filter((r) => r.state.toLowerCase() === state.toLowerCase()).map((r) => r.lga);
-  return Array.from(new Set(lgas));
+  return Array.from(new Set(lgas)).sort((a, b) => a.localeCompare(b));
 }
 function getStreetsByLga(state, lga) {
   const records = nigeriaData.filter(

@@ -7,7 +7,7 @@ const nigeriaData = ((nigeriaDataRaw as any).default || nigeriaDataRaw) as Locat
  * Lists all states in Nigeria.
  */
 export function getStates(): string[] {
-  return Array.from(new Set(nigeriaData.map((r) => r.state)));
+  return Array.from(new Set(nigeriaData.map((r) => r.state))).sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -17,7 +17,7 @@ export function getLgasByState(state: string): string[] {
   const lgas = nigeriaData
     .filter((r) => r.state.toLowerCase() === state.toLowerCase())
     .map((r) => r.lga);
-  return Array.from(new Set(lgas));
+  return Array.from(new Set(lgas)).sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -25,17 +25,17 @@ export function getLgasByState(state: string): string[] {
  */
 export function getStreetsByLga(state: string, lga: string): string[] {
   const records = nigeriaData.filter(
-    (r) => 
-      r.state.toLowerCase() === state.toLowerCase() && 
+    (r) =>
+      r.state.toLowerCase() === state.toLowerCase() &&
       r.lga.toLowerCase() === lga.toLowerCase()
   );
-  
+
   const streets = new Set<string>();
   records.forEach((r) => {
     r.streets.forEach((s) => streets.add(s));
   });
-  
-  return Array.from(streets);
+
+  return Array.from(streets).sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -45,13 +45,13 @@ export function getStreetsByState(state: string): string[] {
   const records = nigeriaData.filter(
     (r) => r.state.toLowerCase() === state.toLowerCase()
   );
-  
+
   const streets = new Set<string>();
   records.forEach((r) => {
     r.streets.forEach((s) => streets.add(s));
   });
-  
-  return Array.from(streets);
+
+  return Array.from(streets).sort((a, b) => a.localeCompare(b));
 }
 
 /**
