@@ -1,6 +1,6 @@
 {
   "name": "@zheeno/9ja-postal-codes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Nigerian Postal Codes, LGAs, and States utility library.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -11,7 +11,8 @@
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm && tsc --project tsconfig.json --declaration --emitDeclarationOnly --outDir dist",
     "test": "vitest run",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "publish": "npm run build && npm publish --access public"
   },
   "keywords": [
     "nigeria",

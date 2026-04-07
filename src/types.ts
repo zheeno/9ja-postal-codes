@@ -1,15 +1,6 @@
-export interface Street {
-  street: string;
-  code: string;
-}
-
-export interface LGA {
-  name: string;
-  default_code: string | null;
-  streets: Street[];
-}
-
-export interface StateData {
+export interface LocationRecord {
   state: string;
-  lgas: LGA[];
+  lga: string;
+  postal_codes: string[];
+  streets: string[];
 }

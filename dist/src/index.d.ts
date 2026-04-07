@@ -1,4 +1,3 @@
-import type { Street } from './types.js';
 /**
  * Lists all states in Nigeria.
  */
@@ -8,20 +7,19 @@ export declare function getStates(): string[];
  */
 export declare function getLgasByState(state: string): string[];
 /**
- * Lists all streets in a specific LGA and state.
+ * Lists all street names in a specific LGA and state.
  */
-export declare function getStreetsByLga(state: string, lga: string): Street[];
+export declare function getStreetsByLga(state: string, lga: string): string[];
 /**
- * Lists all unique streets in a specific state.
+ * Lists all unique street names in a specific state.
  */
-export declare function getStreetsByState(state: string): Street[];
+export declare function getStreetsByState(state: string): string[];
 /**
  * Finds the LGA and State for a given postal code.
  */
 export declare function findLocationByPostcode(postcode: string): {
     state: string;
     lga: string;
-    street?: string;
 } | null;
 /**
  * Finds the LGA name for a given postal code.

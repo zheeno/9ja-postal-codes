@@ -1,54 +1,57 @@
-import type { StateData, LGA, Street } from './types.js';
+import type { LocationRecord } from './types.js';
 import nigeriaDataRaw from '../nigeria_postal_codes.json';
 
-const nigeriaData = ((nigeriaDataRaw as any).default || nigeriaDataRaw) as StateData[];
+const nigeriaData = ((nigeriaDataRaw as any).default || nigeriaDataRaw) as LocationRecord[];
 
 /**
  * Lists all states in Nigeria.
  */
 export function getStates(): string[] {
-  return nigeriaData.map((s) => s.state);
+  return Array.from(new Set(nigeriaData.map((r) => r.state)));
 }
 
 /**
  * Lists all LGAs in a specific state.
  */
 export function getLgasByState(state: string): string[] {
-  const stateFound = nigeriaData.find(
-    (s) => s.state.toLowerCase() === state.toLowerCase()
-  );
-  return stateFound ? stateFound.lgas.map((l) => l.name) : [];
+  const lgas = nigeriaData
+    .filter((r) => r.state.toLowerCase() === state.toLowerCase())
+    .map((r) => r.lga);
+  return Array.from(new Set(lgas));
 }
 
 /**
- * Lists all streets in a specific LGA and state.
+ * Lists all street names in a specific LGA and state.
  */
-export function getStreetsByLga(state: string, lga: string): Street[] {
-  const stateFound = nigeriaData.find(
-    (s) => s.state.toLowerCase() === state.toLowerCase()
+export function getStreetsByLga(state: string, lga: string): string[] {
+  const records = nigeriaData.filter(
+    (r) => 
+      r.state.toLowerCase() === state.toLowerCase() && 
+      r.lga.toLowerCase() === lga.toLowerCase()
   );
-  if (!stateFound) return [];
-
-  const lgaFound = stateFound.lgas.find(
-    (l) => l.name.toLowerCase() === lga.toLowerCase()
-  );
-  return lgaFound ? lgaFound.streets : [];
-}
-
-/**
- * Lists all unique streets in a specific state.
- */
-export function getStreetsByState(state: string): Street[] {
-  const stateFound = nigeriaData.find(
-    (s) => s.state.toLowerCase() === state.toLowerCase()
-  );
-  if (!stateFound) return [];
-
-  const streets: Street[] = [];
-  stateFound.lgas.forEach((lga) => {
-    streets.push(...lga.streets);
+  
+  const streets = new Set<string>();
+  records.forEach((r) => {
+    r.streets.forEach((s) => streets.add(s));
   });
-  return streets;
+  
+  return Array.from(streets);
+}
+
+/**
+ * Lists all unique street names in a specific state.
+ */
+export function getStreetsByState(state: string): string[] {
+  const records = nigeriaData.filter(
+    (r) => r.state.toLowerCase() === state.toLowerCase()
+  );
+  
+  const streets = new Set<string>();
+  records.forEach((r) => {
+    r.streets.forEach((s) => streets.add(s));
+  });
+  
+  return Array.from(streets);
 }
 
 /**
@@ -57,22 +60,10 @@ export function getStreetsByState(state: string): Street[] {
 export function findLocationByPostcode(postcode: string): {
   state: string;
   lga: string;
-  street?: string;
 } | null {
-  for (const state of nigeriaData) {
-    for (const lga of state.lgas) {
-      // Check default code
-      if (lga.default_code === postcode) {
-        return { state: state.state, lga: lga.name };
-      }
-
-      // Check streets
-      for (const street of lga.streets) {
-        if (street.code === postcode) {
-          return { state: state.state, lga: lga.name, street: street.street };
-        }
-      }
-    }
+  const record = nigeriaData.find((r) => r.postal_codes.includes(postcode));
+  if (record) {
+    return { state: record.state, lga: record.lga };
   }
   return null;
 }
