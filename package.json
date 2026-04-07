@@ -1,6 +1,6 @@
 {
   "name": "@zheeno/9ja-postal-codes",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Nigerian Postal Codes, LGAs, and States utility library.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
